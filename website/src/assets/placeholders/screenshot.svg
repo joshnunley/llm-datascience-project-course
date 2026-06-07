@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-label="Screenshot placeholder">
+  <rect width="1280" height="800" fill="#eceae2"/>
+  <rect x="40" y="40" width="1200" height="720" rx="16" fill="#ffffff" stroke="#d6d3c8" stroke-width="2"/>
+  <rect x="40" y="40" width="1200" height="60" rx="16" fill="#e6e4db"/>
+  <rect x="40" y="84" width="1200" height="16" fill="#e6e4db"/>
+  <circle cx="76" cy="70" r="8" fill="#e0715f"/>
+  <circle cx="106" cy="70" r="8" fill="#e3b65c"/>
+  <circle cx="136" cy="70" r="8" fill="#79ad68"/>
+  <rect x="220" y="58" width="820" height="24" rx="12" fill="#f1efe8"/>
+  <text x="640" y="400" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="42" font-weight="600" fill="#6b685f">Screenshot goes here</text>
+  <text x="640" y="452" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="24" fill="#9b988d">Replace with a real screenshot of this step</text>
+</svg>

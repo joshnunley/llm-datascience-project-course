@@ -1,0 +1,70 @@
+import { Link } from 'react-router-dom';
+import { SiteNav } from '../components/SiteNav';
+import { courseInfo } from '../content/courseInfo';
+
+export function Home() {
+  return (
+    <main className="projects-page">
+      <SiteNav />
+      <section className="projects-hero">
+        <span className="eyebrow">Course site · demo</span>
+        <h1>{courseInfo.name}</h1>
+        <p>{courseInfo.tagline}</p>
+      </section>
+
+      <div className="home-prose">
+        <section>
+          {courseInfo.intro.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </section>
+        <section>
+          <h2>{courseInfo.calloutTitle}</h2>
+          <p className="callout">{courseInfo.callout}</p>
+        </section>
+      </div>
+
+      <div className="project-sections">
+        <section className="project-section" aria-label={courseInfo.navTitle}>
+          <div className="project-section-heading">
+            <h2>{courseInfo.navTitle}</h2>
+            <p>Every section below is built from the same connected-node structure — one pattern students learn once and reuse everywhere.</p>
+          </div>
+          <div className="projects-list">
+            {courseInfo.navCards.map((card) => (
+              <Link key={card.id} className="project-row" to={card.href.replace(/^#/, '')}>
+                <img src={card.image.src} alt="" />
+                <div>
+                  <span>{card.kicker}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.summary}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div className="home-prose">
+        <section>
+          <h2>{courseInfo.principlesTitle}</h2>
+          <ul className="principle-list">
+            {courseInfo.principles.map((principle) => (
+              <li key={principle.title}>
+                <strong>{principle.title}</strong>
+                <span>{principle.body}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <footer className="site-footer">
+        <p>
+          Demo course site for a class proposal. Built from a connected-node project structure — the same template students
+          use for their explainer, journal, and tutorials.
+        </p>
+      </footer>
+    </main>
+  );
+}

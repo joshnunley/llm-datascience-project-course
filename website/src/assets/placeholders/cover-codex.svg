@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="Set up Codex tutorial cover">
+  <rect width="900" height="600" fill="#1b1f1d"/>
+  <circle cx="450" cy="250" r="120" fill="none" stroke="#10a37f" stroke-width="10"/>
+  <circle cx="450" cy="250" r="60" fill="#10a37f" opacity="0.18"/>
+  <path d="M410 250 l28 28 l56 -64" fill="none" stroke="#10a37f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="470" font-family="'IBM Plex Mono', monospace" font-size="40" font-weight="600" fill="#f1f1ec">Set up Codex</text>
+  <text x="62" y="514" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#b6bcb6">sign in with your IU ChatGPT Edu account</text>
+</svg>

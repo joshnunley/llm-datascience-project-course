@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="Install VS Code tutorial cover">
+  <rect width="900" height="600" fill="#15324a"/>
+  <rect x="120" y="120" width="660" height="300" rx="14" fill="#0f273a" stroke="#2a567a" stroke-width="2"/>
+  <rect x="120" y="120" width="660" height="40" rx="14" fill="#1c3e59"/>
+  <rect x="120" y="160" width="160" height="260" fill="#11304a"/>
+  <rect x="300" y="190" width="300" height="14" rx="7" fill="#3f6f99"/>
+  <rect x="300" y="226" width="420" height="14" rx="7" fill="#2c5374"/>
+  <rect x="300" y="262" width="360" height="14" rx="7" fill="#2c5374"/>
+  <rect x="300" y="298" width="240" height="14" rx="7" fill="#2c5374"/>
+  <text x="60" y="500" font-family="'IBM Plex Mono', monospace" font-size="42" font-weight="600" fill="#eaf2f8">Install VS Code</text>
+  <text x="62" y="544" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fc0d8">your code editor, step by step</text>
+</svg>

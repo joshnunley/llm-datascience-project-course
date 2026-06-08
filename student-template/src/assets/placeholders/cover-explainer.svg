@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="Project explainer cover">
+  <rect width="900" height="600" fill="#1f2a24"/>
+  <circle cx="230" cy="220" r="26" fill="#9ec9b1"/>
+  <circle cx="470" cy="300" r="26" fill="#9ec9b1"/>
+  <circle cx="690" cy="200" r="26" fill="#9ec9b1"/>
+  <path d="M230 220 C 330 220, 370 300, 470 300 S 600 200, 690 200" fill="none" stroke="#6f9b82" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <text x="60" y="430" font-family="'IBM Plex Mono', monospace" font-size="46" font-weight="600" fill="#f3f1e9">Project Explainer</text>
+  <text x="62" y="480" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#b9c4bc">question → data → method → validation → findings</text>
+</svg>

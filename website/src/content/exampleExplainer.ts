@@ -1,4 +1,7 @@
-import chart from '../assets/placeholders/chart.svg';
+import seasonalRides from '../assets/charts/seasonal-rides.svg';
+import ridesDistribution from '../assets/charts/rides-distribution.svg';
+import predictedVsActual from '../assets/charts/predicted-vs-actual.svg';
+import featureImportance from '../assets/charts/feature-importance.svg';
 import type { Exhibit } from './types';
 
 // This page is two things at once:
@@ -20,8 +23,8 @@ export const exampleExplainer: Exhibit = {
     'Each section below is a guideline (what to write) plus a worked example from a sample project: ' +
     'predicting daily bike-share ridership from weather and calendar data.',
   heroFigure: {
-    src: chart,
-    alt: 'Placeholder figure representing the project explainer; replace with a key plot from your analysis.',
+    src: seasonalRides,
+    alt: 'Line chart of daily bike-share rides across two years, showing a strong seasonal wave — more rides in summer, fewer in winter — with a 14-day average line highlighting the trend.',
   },
   actions: [
     { label: 'See the matching journal', href: '#/journal' },
@@ -52,8 +55,8 @@ export const exampleExplainer: Exhibit = {
       caption:
         'Example: 731 daily records (2 years) from a public bike-share dataset; features include temperature, humidity, windspeed, season, holiday, and weekday; target is total daily rides.',
       figure: {
-        src: chart,
-        alt: 'Placeholder for a data-overview figure such as the distribution of daily rides.',
+        src: ridesDistribution,
+        alt: 'Histogram of daily ride counts across the two years: roughly bell-shaped and centered a little above two thousand rides per day.',
       },
       scale: 'medium',
       placement: 'right',
@@ -95,8 +98,8 @@ export const exampleExplainer: Exhibit = {
       caption:
         'Example: split the two years so the model trains on the past and is tested on a later, unseen period; report mean absolute error in rides and compare against a “predict the seasonal average” baseline.',
       figure: {
-        src: chart,
-        alt: 'Placeholder for a validation figure such as predicted-vs-actual rides on the held-out period.',
+        src: predictedVsActual,
+        alt: 'Line chart comparing actual and predicted daily rides over the held-out final months; the predicted line tracks the actual line closely, with the mean absolute error noted in the title.',
       },
       scale: 'large',
       placement: 'wide',
@@ -112,8 +115,8 @@ export const exampleExplainer: Exhibit = {
       caption:
         'Example: the tree model predicts daily rides within about ±12% on the held-out period, and temperature plus working-day status carry most of the signal.',
       figure: {
-        src: chart,
-        alt: 'Placeholder for the headline result figure.',
+        src: featureImportance,
+        alt: 'Horizontal bar chart of feature importance: temperature is the largest driver of predicted rides, followed by working day, then humidity, windspeed, and holiday.',
       },
       scale: 'medium',
       placement: 'left',

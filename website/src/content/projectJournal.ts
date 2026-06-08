@@ -1,4 +1,5 @@
-import chart from '../assets/placeholders/chart.svg';
+import seasonalRides from '../assets/charts/seasonal-rides.svg';
+import predictedVsActual from '../assets/charts/predicted-vs-actual.svg';
 import type { ProjectJournal } from './types';
 
 // The project journal is the RUNNING LOG of your project — the "trail" we grade,
@@ -141,7 +142,7 @@ export const projectJournal: ProjectJournal = {
           summary:
             'Read the CSV, printed the first rows, checked column types, and plotted total daily rides across the two years to see the shape of the data.',
           caption: 'There’s a clear seasonal wave — more rides in summer, fewer in winter — plus a steady weekly rhythm.',
-          figure: { src: chart, alt: 'Placeholder for a plot of daily rides over two years showing a seasonal pattern.' },
+          figure: { src: seasonalRides, alt: 'Daily bike-share rides over two years with a clear seasonal wave — more rides in summer, fewer in winter — and a 14-day average line over the noisier daily counts.' },
           scale: 'large',
           placement: 'right',
         },
@@ -245,7 +246,7 @@ export const projectJournal: ProjectJournal = {
             'Asked Codex to replace the random split with a chronological one (train on the first ~18 months, test on the last ~6). I checked it by printing the min/max dates of each set to confirm no overlap, and re-ran the model.',
           caption:
             'Accepted the split logic but added the date-boundary printouts myself so I could verify there was no overlap. The honest MAE is higher — and believable.',
-          figure: { src: chart, alt: 'Placeholder for a predicted-vs-actual plot on the held-out later period.' },
+          figure: { src: predictedVsActual, alt: 'Actual versus predicted daily rides on the held-out later period; after switching to a time-based split, the predicted line tracks the actual line without the suspiciously perfect fit from before.' },
           scale: 'large',
           placement: 'wide',
         },

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="Project journal cover">
+  <rect width="900" height="600" fill="#26221c"/>
+  <rect x="120" y="150" width="660" height="64" rx="10" fill="#39342b"/>
+  <rect x="120" y="234" width="660" height="64" rx="10" fill="#39342b"/>
+  <rect x="120" y="318" width="660" height="64" rx="10" fill="#39342b"/>
+  <circle cx="160" cy="182" r="10" fill="#e3b65c"/>
+  <circle cx="160" cy="266" r="10" fill="#9ec9b1"/>
+  <circle cx="160" cy="350" r="10" fill="#9ec9b1"/>
+  <text x="60" y="470" font-family="'IBM Plex Mono', monospace" font-size="46" font-weight="600" fill="#f3f1e9">Project Journal</text>
+  <text x="62" y="516" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#c4bcab">dated entries · grade the trail, not just the artifact</text>
+</svg>

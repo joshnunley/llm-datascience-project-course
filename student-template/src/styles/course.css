@@ -1,0 +1,201 @@
+/* Course-site overrides layered on top of the ported global.css.
+   global.css defaults :root to a dark palette (it was built for a 3D room).
+   This site has no dark room, so we flip the defaults to the light "article"
+   palette and add the few course-specific pieces (journal date selector,
+   home page, guideline panels). */
+
+:root {
+  color: #151515;
+  background: #f5f5ef;
+}
+
+body {
+  background: #f5f5ef;
+}
+
+/* --- Site nav brand for the course --- */
+.site-nav .brand-link span {
+  white-space: nowrap;
+}
+
+/* --- Generic prose used on Home and section intros --- */
+.home-page {
+  min-height: 100vh;
+  background: #f5f5ef;
+  color: #151515;
+  padding-bottom: 5rem;
+}
+
+.home-prose {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.home-prose section {
+  margin: 2.6rem 0;
+}
+
+.home-prose h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.6rem;
+}
+
+.home-prose p {
+  line-height: 1.65;
+  color: #2c2b27;
+  margin: 0.6rem 0;
+}
+
+.callout {
+  border-left: 3px solid #3f6b52;
+  background: #eef2ee;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.principle-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.principle-list li {
+  border: 1px solid #ddd9cd;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+}
+
+.principle-list strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.principle-list span {
+  color: #565449;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* --- Project journal: date selector + structure panel --- */
+.journal-controls {
+  max-width: 980px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.journal-controls > h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b685f;
+  margin: 0 0 0.7rem;
+}
+
+.journal-date-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.journal-date-btn {
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #d6d3c8;
+  border-radius: 10px;
+  background: #fff;
+  color: #151515;
+  transition: border-color 120ms ease, background 120ms ease;
+  min-width: 7.5rem;
+}
+
+.journal-date-btn:hover {
+  border-color: #3f6b52;
+}
+
+.journal-date-btn[aria-pressed='true'] {
+  background: #1f2a24;
+  border-color: #1f2a24;
+  color: #f3f1e9;
+}
+
+.journal-date-btn .jd-date {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.journal-date-btn .jd-title {
+  font-size: 0.72rem;
+  opacity: 0.78;
+  max-width: 12rem;
+}
+
+/* The "structure of a good entry" reference panel */
+.guide-panel {
+  max-width: 980px;
+  margin: 0 auto 2rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px dashed #c7c3b6;
+  border-radius: 12px;
+  background: #fbfbf7;
+}
+
+.guide-panel h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.guide-panel ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+
+.guide-panel li {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #3a382f;
+}
+
+.entry-meta {
+  max-width: 980px;
+  margin: 0 auto 0.5rem;
+  padding: 0 1.5rem;
+  color: #6b685f;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --- Simple footer --- */
+.site-footer {
+  max-width: 980px;
+  margin: 4rem auto 0;
+  padding: 1.5rem;
+  border-top: 1px solid #ddd9cd;
+  color: #6b685f;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.site-footer a {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .guide-panel ol {
+    columns: 1;
+  }
+}

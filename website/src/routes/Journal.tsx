@@ -19,7 +19,7 @@ export function Journal() {
             <p>{projectJournal.summary}</p>
           </div>
           <figure className="paper-hero-media">
-            <img src={coverJournal} alt="Project journal: a stack of dated entries." />
+            <img src={coverJournal} alt="Project journal cover showing a stack of dated entries." />
           </figure>
         </header>
 
@@ -51,7 +51,7 @@ export function Journal() {
         </div>
 
         <p className="entry-meta">
-          {entry.dateLabel} — {entry.title}
+          {entry.dateLabel} · {entry.title}
         </p>
 
         <ExhibitSequence

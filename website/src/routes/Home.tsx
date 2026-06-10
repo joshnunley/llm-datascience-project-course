@@ -28,7 +28,7 @@ export function Home() {
         <section className="project-section" aria-label={courseInfo.navTitle}>
           <div className="project-section-heading">
             <h2>{courseInfo.navTitle}</h2>
-            <p>Every section below is built from the same connected-node structure — one pattern students learn once and reuse everywhere.</p>
+            <p>Each section below is part of the starter template. Your own site will have the same pages, filled in with your project.</p>
           </div>
           <div className="projects-list">
             {courseInfo.navCards.map((card) => (
@@ -61,8 +61,8 @@ export function Home() {
 
       <footer className="site-footer">
         <p>
-          Demo course site for a class proposal. Built from a connected-node project structure — the same template students
-          use for their explainer, journal, and tutorials.
+          Demo site for a proposed course. It is also the starter template students would use for their own project site,
+          with the journal and explainer as its two main pages, plus setup tutorials.
         </p>
       </footer>
     </main>

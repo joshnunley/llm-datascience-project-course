@@ -2,30 +2,35 @@ import seasonalRides from '../assets/charts/seasonal-rides.svg';
 import predictedVsActual from '../assets/charts/predicted-vs-actual.svg';
 import type { ProjectJournal } from './types';
 
-// The project journal is the RUNNING LOG of your project — the "trail" we grade,
-// not just the final artifact. You add a dated entry on a regular cadence
-// (biweekly in this course). Every entry follows the same structure so that, by
-// the end, the journal tells the honest story of how the project actually went:
-// what you tried, what broke, where you got stuck, how you used AI, and how you
-// checked that your results were real.
+// The project journal is the running log of the project. Students add a dated
+// entry every two weeks, and every entry walks the same six sections so the
+// journal ends up telling the honest story of how the project actually went.
+// Each entry is also what the student walks the class through at the biweekly
+// stand-up.
 //
-// The first entry below is an annotated TEMPLATE (each node explains what to
-// write). The next two are WORKED EXAMPLES on the sample bike-share project.
+// The first "entry" below is an annotated template (each node explains what to
+// write). The next two are worked examples from the sample bike-share project.
+// Section 03 records Codex use and code-level checks. Section 04 is about why
+// the result itself is right. The worked examples model that boundary, an
+// entry-to-entry continuity (wk6 picks up wk4's blocker), and one case of
+// Codex getting something wrong and a check catching it.
 
 export const projectJournal: ProjectJournal = {
-  eyebrow: 'Worked example + guidelines',
+  eyebrow: 'Worked example and guidelines',
   title: 'Project Journal',
   summary:
-    'A dated, biweekly log of how the project actually went. Use the date selector to move between entries. ' +
-    'Every entry covers the same parts so your reasoning — and your use of AI — stays visible.',
+    'A dated log of how the project is actually going, written every two weeks. ' +
+    'Every entry covers the same six parts, and your latest entry is what you walk the class through at the stand-up. ' +
+    'With each entry you also submit three Codex prompts and their responses privately on Canvas. ' +
+    'The example entries below are from my own bike-share project. ' +
+    'Use the buttons below to move between entries.',
   sections: [
-    'Session goal — what you set out to do, and why',
-    'What I tried — the concrete steps and experiments',
-    'What changed / what failed — results, dead ends, course corrections',
-    'Where I got stuck — the confusion or blocker',
-    'How I used AI — what you asked, what you accepted/changed, how you checked it',
-    'How I checked the result — validation and sanity checks',
-    'Next steps — what’s next and the open questions',
+    'What I set out to do',
+    'What I did and what happened',
+    'How I used Codex',
+    'How I checked the result',
+    'Where I am stuck',
+    'What I plan to do next',
   ],
   entries: [
     {
@@ -34,156 +39,80 @@ export const projectJournal: ProjectJournal = {
       dateLabel: 'Wk 0 · Template',
       title: 'How to write a journal entry',
       summary:
-        'Copy this structure for every entry. Keep it short and specific — a few honest sentences per section beat a polished essay.',
+        'Copy this structure for every entry. A few honest, specific sentences per section are enough. ' +
+        'Write it the way you would explain the last two weeks to a teammate.',
       nodes: [
         {
           id: 't-goal',
           marker: '01',
-          label: 'Session goal',
-          title: 'What did you set out to do?',
+          label: 'What I set out to do',
+          title: 'Name the goal for these two weeks.',
           summary:
-            'Name the one thing you wanted to accomplish this session and how it fits the overall project plan. ' +
-            'A goal makes the rest of the entry meaningful — the reader can see whether you got there.',
+            'Say what you wanted to get done and why it was the right next step for the project. ' +
+            'Most of the time this is the plan from your last entry, and if the plan changed, say why. ' +
+            'A clear goal lets a reader see whether you got there.',
           scale: 'medium',
           placement: 'left',
         },
         {
-          id: 't-tried',
+          id: 't-did',
           marker: '02',
-          label: 'What I tried',
-          title: 'What did you actually do?',
+          label: 'What I did and what happened',
+          title: 'Describe the work and how it turned out.',
           summary:
-            'The concrete steps: the data you touched, the code you wrote or ran, the experiments you set up. ' +
-            'Enough that you (or a classmate) could retrace it later.',
+            'The data you touched, the code you wrote or ran, and the results. ' +
+            'Include the attempts that failed and the decisions you changed along the way. ' +
+            'The dead ends are useful to your future self and to me, so write them down instead of cleaning them out.',
           scale: 'medium',
           placement: 'right',
         },
         {
-          id: 't-changed',
+          id: 't-codex',
           marker: '03',
-          label: 'What changed / failed',
-          title: 'What worked, and what didn’t?',
+          label: 'How I used Codex',
+          title: 'Record what you asked and what you did with the answer.',
           summary:
-            'Results, dead ends, and course corrections. Failures are not embarrassing here — they are the most useful part of the trail. ' +
-            'Write down what surprised you and what you changed because of it.',
-          scale: 'medium',
-          placement: 'left',
-        },
-        {
-          id: 't-stuck',
-          marker: '04',
-          label: 'Where I got stuck',
-          title: 'What confused or blocked you?',
-          summary:
-            'The error you couldn’t explain, the result that didn’t make sense, the decision you weren’t sure about. ' +
-            'Naming the stuck point early is how you get unstuck — and it tells the instructor where to help.',
-          scale: 'medium',
-          placement: 'right',
-        },
-        {
-          id: 't-ai',
-          marker: '05',
-          label: 'How I used AI',
-          title: 'What did you ask the AI — and how did you check it?',
-          summary:
-            'This course expects you to use AI and to stay responsible for it. Record what you asked Codex, ' +
-            'what you accepted as-is, what you changed, and — most importantly — how you verified that the answer was actually correct.',
+            'Write down what you asked Codex, what you accepted as it was, and what you changed. ' +
+            'Include anything it got wrong or that you did not understand, and how you noticed. ' +
+            'Finish with how you confirmed the code itself does what you asked. ' +
+            'A one-line summary of each prompt is enough, and if you barely used Codex these two weeks, say so.',
           caption:
-            'Example: “Asked Codex to write a time-based train/test split. It gave one, but I checked the date boundaries by printing them and fixed an off-by-one so no future data leaked into training.”',
+            'Example. "I asked Codex for a time-based train and test split. Its first version put the boundary day in both sets, which I caught by printing the date ranges of each set."',
           scale: 'large',
           placement: 'wide',
         },
         {
           id: 't-checked',
-          marker: '06',
+          marker: '04',
           label: 'How I checked the result',
-          title: 'How do you know the result is real?',
+          title: 'Show why you believe the result.',
           summary:
-            'The sanity checks and validation you ran: a baseline to beat, a sensible metric, a look for leakage or overfitting. ' +
-            'A number with no check behind it doesn’t belong in the explainer yet.',
+            'Beyond confirming the code runs, show why the result itself is right. ' +
+            'That can be a baseline to beat, a plot that should look a certain way, or a held-out set the model never saw. ' +
+            'If you have not checked a number yet, say so here rather than reporting it as a finding.',
           scale: 'medium',
           placement: 'left',
+        },
+        {
+          id: 't-stuck',
+          marker: '05',
+          label: 'Where I am stuck',
+          title: 'Name the thing that is blocking or confusing you.',
+          summary:
+            'The error you cannot explain, the result that does not make sense, or the decision you keep going back and forth on. ' +
+            'Writing it down tells me where to help, and it gives the class something real to talk about at the stand-up. ' +
+            'If nothing is blocking you right now, name the result you trust least or the assumption you most want a second opinion on.',
+          scale: 'medium',
+          placement: 'right',
         },
         {
           id: 't-next',
-          marker: '07',
-          label: 'Next steps',
-          title: 'What’s next?',
+          marker: '06',
+          label: 'What I plan to do next',
+          title: 'Leave a starting point for the next two weeks.',
           summary:
-            'The next concrete action and any open questions. This is the hook for your next entry — future-you will thank present-you for leaving a clear starting point.',
-          scale: 'medium',
-          placement: 'right',
-        },
-      ],
-    },
-    {
-      id: 'wk2',
-      date: '2026-09-08',
-      dateLabel: 'Wk 2 · Sep 8',
-      title: 'Got the data loaded and took a first look',
-      summary:
-        'Loaded the bike-share dataset, did a first exploratory pass, and hit a snag with how dates were stored.',
-      nodes: [
-        {
-          id: 'w2-goal',
-          marker: '01',
-          label: 'Session goal',
-          title: 'Load the data and understand what’s in it.',
-          summary:
-            'Goal for today: get the daily bike-share CSV into a pandas DataFrame and figure out what the columns mean before doing anything fancy.',
-          scale: 'medium',
-          placement: 'left',
-        },
-        {
-          id: 'w2-tried',
-          marker: '02',
-          label: 'What I tried',
-          title: 'Loaded the CSV and plotted rides over time.',
-          summary:
-            'Read the CSV, printed the first rows, checked column types, and plotted total daily rides across the two years to see the shape of the data.',
-          caption: 'There’s a clear seasonal wave — more rides in summer, fewer in winter — plus a steady weekly rhythm.',
-          figure: { src: seasonalRides, alt: 'Daily bike-share rides over two years with a clear seasonal wave — more rides in summer, fewer in winter — and a 14-day average line over the noisier daily counts.' },
-          scale: 'large',
-          placement: 'right',
-        },
-        {
-          id: 'w2-changed',
-          marker: '03',
-          label: 'What changed / failed',
-          title: 'The date column wasn’t actually a date.',
-          summary:
-            'My “group by month” gave nonsense because the date column was stored as text. Once I realized that, I parsed it into real dates and the grouping worked.',
-          scale: 'medium',
-          placement: 'left',
-        },
-        {
-          id: 'w2-stuck',
-          marker: '04',
-          label: 'Where I got stuck',
-          title: 'Confused why monthly averages looked random.',
-          summary:
-            'Spent a while confused before noticing the dtype was “object,” not datetime. Lesson: check column types early.',
-          scale: 'small',
-          placement: 'right',
-        },
-        {
-          id: 'w2-ai',
-          marker: '05',
-          label: 'How I used AI',
-          title: 'Asked Codex how to parse the dates.',
-          summary:
-            'Asked Codex to convert the text date column to datetime and extract month and weekday. I read the suggested code, ran it on a few rows, and confirmed the parsed dates matched the originals before trusting it.',
-          caption: 'Accepted the parsing line; rewrote the variable names to match my code; verified by spot-checking five rows.',
-          scale: 'large',
-          placement: 'wide',
-        },
-        {
-          id: 'w2-next',
-          marker: '07',
-          label: 'Next steps',
-          title: 'Pick the question and the target.',
-          summary:
-            'Next session: lock in the prediction question (daily total rides), list candidate features, and decide how I’ll split train vs. test given that this is time-ordered data.',
+            'The next concrete step and any open questions. ' +
+            'When you sit down to work again, this is where you pick up.',
           scale: 'medium',
           placement: 'left',
         },
@@ -193,80 +122,165 @@ export const projectJournal: ProjectJournal = {
       id: 'wk4',
       date: '2026-09-22',
       dateLabel: 'Wk 4 · Sep 22',
-      title: 'First baseline model — and a leakage scare',
+      title: 'Got the data loaded and took a first look',
       summary:
-        'Built a first regression baseline, caught a data-leakage problem in how I was splitting the data, and fixed it.',
+        'I loaded the bike-share data, took a first look at it, and worked through a problem with how the dates were stored.',
       nodes: [
         {
           id: 'w4-goal',
           marker: '01',
-          label: 'Session goal',
-          title: 'Get any honest baseline working.',
+          label: 'What I set out to do',
+          title: 'Load the data and understand what is in it.',
           summary:
-            'Goal: train a simple model to predict daily rides and get a first, trustworthy error number to improve on.',
+            'My goal for these two weeks was to get the daily bike-share CSV into a pandas DataFrame and figure out what each column means before building anything.',
           scale: 'medium',
           placement: 'left',
         },
         {
-          id: 'w4-tried',
+          id: 'w4-did',
           marker: '02',
-          label: 'What I tried',
-          title: 'Linear regression on weather + calendar features.',
+          label: 'What I did and what happened',
+          title: 'Loaded the CSV and plotted rides over time.',
           summary:
-            'Trained a linear regression using temperature, humidity, windspeed, season, holiday, and weekday, then measured mean absolute error.',
-          scale: 'medium',
+            'I read the CSV, printed the first rows, and plotted total daily rides across the two years. ' +
+            'There is a clear seasonal wave, with more rides in summer and fewer in winter. ' +
+            'When I tried to group rides by month, pandas raised an error on the date column. ' +
+            'Checking the column types showed the dates were stored as text rather than as real dates, so I needed to parse them before the grouping would work.',
+          caption: 'Total daily rides across two years, with a 14-day average over the noisier daily counts.',
+          figure: {
+            src: seasonalRides,
+            alt: 'Daily bike-share rides over two years. Rides rise in summer and fall in winter, and a 14-day average line shows the trend over the noisier daily counts.',
+          },
+          scale: 'large',
           placement: 'right',
         },
         {
-          id: 'w4-changed',
+          id: 'w4-codex',
           marker: '03',
-          label: 'What changed / failed',
-          title: 'The first error looked too good.',
+          label: 'How I used Codex',
+          title: 'Asked Codex how to parse the dates.',
           summary:
-            'My first MAE was suspiciously low. Digging in, I found I’d split the data randomly — so the model was tested on days surrounded by days it had already seen. That’s leakage for time-ordered data.',
-          scale: 'large',
-          placement: 'left',
-        },
-        {
-          id: 'w4-stuck',
-          marker: '04',
-          label: 'Where I got stuck',
-          title: 'Why is a random split wrong here?',
-          summary:
-            'I wasn’t sure at first why random splitting was a problem. Worked through it: in the real use case you predict the FUTURE, so the test set has to be a later time period, not random days.',
+            'I asked Codex to convert the text date column to datetime and pull out month and weekday. ' +
+            'I read the code before running it and renamed the variables to match my own. ' +
+            'To check the code itself, I ran it on a few rows first and compared the parsed dates against the original strings.',
           scale: 'medium',
-          placement: 'right',
-        },
-        {
-          id: 'w4-ai',
-          marker: '05',
-          label: 'How I used AI',
-          title: 'Used Codex to switch to a time-based split — and checked it.',
-          summary:
-            'Asked Codex to replace the random split with a chronological one (train on the first ~18 months, test on the last ~6). I checked it by printing the min/max dates of each set to confirm no overlap, and re-ran the model.',
-          caption:
-            'Accepted the split logic but added the date-boundary printouts myself so I could verify there was no overlap. The honest MAE is higher — and believable.',
-          figure: { src: predictedVsActual, alt: 'Actual versus predicted daily rides on the held-out later period; after switching to a time-based split, the predicted line tracks the actual line without the suspiciously perfect fit from before.' },
-          scale: 'large',
-          placement: 'wide',
+          placement: 'left',
         },
         {
           id: 'w4-checked',
-          marker: '06',
+          marker: '04',
           label: 'How I checked the result',
-          title: 'Compared against a “seasonal average” baseline.',
+          title: 'Checked the parsed column as a whole.',
           summary:
-            'To make sure the model is doing real work, I compared it to a dumb baseline that just predicts the seasonal average. The model beats it, so the features are carrying real signal.',
+            'After parsing the full column I counted missing values and found no new ones, and the earliest and latest dates matched the two-year range I expected. ' +
+            'The monthly averages now follow the same seasonal pattern as the daily plot.',
           scale: 'medium',
+          placement: 'right',
+        },
+        {
+          id: 'w4-stuck',
+          marker: '05',
+          label: 'Where I am stuck',
+          title: 'I am not sure how to split time-ordered data.',
+          summary:
+            'I know I need to hold out data for testing, but these are ordered days, and I am not sure whether a random split is okay here. ' +
+            'I want to talk this through at the stand-up.',
+          scale: 'small',
           placement: 'left',
         },
         {
           id: 'w4-next',
-          marker: '07',
-          label: 'Next steps',
-          title: 'Try a tree model and look at feature importance.',
+          marker: '06',
+          label: 'What I plan to do next',
+          title: 'Lock in the question and the split.',
           summary:
-            'Next: fit a gradient-boosted tree to capture nonlinearities, compare it fairly to the linear baseline on the same time split, and see which features matter most.',
+            'Next I will commit to the prediction question, predicting total daily rides, list candidate features, and decide how to split training and test data given that the days are ordered in time.',
+          scale: 'medium',
+          placement: 'right',
+        },
+      ],
+    },
+    {
+      id: 'wk6',
+      date: '2026-10-06',
+      dateLabel: 'Wk 6 · Oct 6',
+      title: 'A first baseline and a splitting mistake',
+      summary:
+        'I built a first regression baseline, found a data leakage problem in how I split the data, and fixed it.',
+      nodes: [
+        {
+          id: 'w6-goal',
+          marker: '01',
+          label: 'What I set out to do',
+          title: 'Get an honest baseline working.',
+          summary:
+            'My goal was to train a simple model that predicts daily rides and get a first error number I can trust and improve on. ' +
+            'This was the plan from my last entry.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w6-did',
+          marker: '02',
+          label: 'What I did and what happened',
+          title: 'Trained a linear regression and caught a problem.',
+          summary:
+            'I trained a linear regression on temperature, humidity, windspeed, season, holiday, and weekday, and measured mean absolute error. ' +
+            'The first error looked too good, a small fraction of the day-to-day swing in ride counts. ' +
+            'When I dug in, I found the run was still using an old notebook cell that split the data randomly. ' +
+            'That was the exact question I had raised at the last stand-up, and the answer from that discussion held. ' +
+            'A random split tests the model on days surrounded by days it has already seen, which leaks information from the future. ' +
+            'The test set has to be a later period.',
+          scale: 'large',
+          placement: 'right',
+        },
+        {
+          id: 'w6-codex',
+          marker: '03',
+          label: 'How I used Codex',
+          title: 'Used Codex to rewrite the split.',
+          summary:
+            'I asked Codex to replace the random split with a chronological one, training on the first eighteen months and testing on the last six. ' +
+            'Its first version put the boundary day in both sets. ' +
+            'I caught that by printing the earliest and latest dates in each set, fixed the overlap, and reran the training.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w6-checked',
+          marker: '04',
+          label: 'How I checked the result',
+          title: 'Compared the model to a seasonal-average baseline.',
+          summary:
+            'The honest error is higher than the leaky one, which makes sense. ' +
+            'To be sure the model is doing real work, I compared it to a baseline that always predicts the seasonal average computed from the training months. ' +
+            'The model beats that baseline, so the weather and calendar features carry real signal.',
+          caption: 'Actual and predicted daily rides on the held-out later period, after switching to a time-based split.',
+          figure: {
+            src: predictedVsActual,
+            alt: 'Actual and predicted daily rides for the held-out final months. The predicted line follows the actual line closely, without the suspiciously perfect fit from the random split.',
+          },
+          scale: 'large',
+          placement: 'wide',
+        },
+        {
+          id: 'w6-stuck',
+          marker: '05',
+          label: 'Where I am stuck',
+          title: 'I am not sure the linear model is enough.',
+          summary:
+            'The errors look larger on hot days and holidays, which makes me think some relationships are not linear. ' +
+            'I am unsure whether to spend time on new features or switch to a tree model first.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w6-next',
+          marker: '06',
+          label: 'What I plan to do next',
+          title: 'Try a tree model and compare fairly.',
+          summary:
+            'Next I will fit a gradient-boosted tree, compare it to the linear baseline on the same time split, and look at which features matter most.',
           scale: 'medium',
           placement: 'right',
         },

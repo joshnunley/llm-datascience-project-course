@@ -3,9 +3,8 @@ import coverJournal from '../assets/placeholders/cover-journal.svg';
 import coverVscode from '../assets/placeholders/cover-vscode.svg';
 import type { Figure } from './types';
 
-// Content for the course home page. The prose is drawn from the course proposal
-// (the "AI-Assisted Data Science Project Studio" concept) and the four
-// plain-language teaching principles.
+// Content for the course home page. The prose follows the course proposal
+// (the "AI-Assisted Data Science Project Studio" concept appendix).
 
 export type NavCard = {
   id: string;
@@ -19,38 +18,46 @@ export type NavCard = {
 export const courseInfo = {
   name: 'AI-Assisted Data Science Project Studio',
   tagline:
-    'Take a data science project from a question all the way to a finished, honest explanation — using AI as an assistant you direct and check.',
+    'A project course where you carry one data science project across the semester and learn to use an AI coding assistant reliably.',
 
   intro: [
-    'In this studio course, each student carries one data science project across the whole semester: ' +
-      'choose a question, find public data, build and validate a model in Python, and explain what you found. ' +
-      'You’ll use Codex (through IU’s ChatGPT Edu access) as a coding assistant — and stay responsible for the reasoning behind your work.',
-    'You document the whole thing on your own small project website: a biweekly project journal and a final project explainer. ' +
-      'The website isn’t decoration — it’s the main assessment artifact. We grade the trail of decisions, not just the polished result.',
+    'Each student or team in this course carries one data science project across the whole semester. ' +
+      'You choose a Kaggle problem, explore and model the data in Python, and explain what you found. ' +
+      'You use Codex, an AI coding assistant, throughout the course via IU’s ChatGPT Edu access, at no cost to you. ' +
+      'The goal of the course is for you to learn to use Codex reliably.',
+    'You document the project on a small website of your own, built from this template. ' +
+      'The site has two main pages, a biweekly project journal and a final project explainer. ' +
+      'The website is the main thing I grade because it shows your reasoning over time. ' +
+      'You can publish it as a portfolio piece, or submit a private version if you prefer. ' +
+      'I do a Kaggle project alongside the class too, with my own website, journal, and stand-up turns.',
   ],
 
-  calloutTitle: 'What you’ll build',
+  calloutTitle: 'The assignments',
   callout:
-    'Your first assignment is to deploy a small project website from a starter template (this site is that template). ' +
-    'From there, every two weeks you add a journal entry, and by the end you publish a clear explainer of your project.',
+    'The first assignment is to use Codex to set up, personalize, and deploy your own copy of this site. ' +
+    'After that, every other week is a project week. A journal entry is due, one class meeting is a dedicated work session, ' +
+    'and the other is the stand-up, where you walk the class through your latest entry. ' +
+    'With each entry you also submit three Codex prompts and their responses privately on Canvas, each one showing a different kind of help ' +
+    '(understanding the data, understanding a method, validating your approach, debugging, or explaining your work). ' +
+    'At the end of the course you complete a final explainer page and present it to the class.',
 
-  principlesTitle: 'How we work',
+  principlesTitle: 'How the course works',
   principles: [
     {
-      title: 'Start with what you should be able to do',
-      body: 'Every assignment points at a concrete skill — frame a question, validate a model, explain a result — not just “cover material.”',
+      title: 'Every assignment points at a concrete skill',
+      body: 'Each assignment asks you to do something specific, like frame a question, validate a model, or explain a result, and the grading looks at how you did it.',
     },
     {
-      title: 'Remove avoidable barriers early',
-      body: 'No paid tools required, starter templates provided, and accessibility (alt text, headings, captions, contrast, plain-language summaries) is built in and graded.',
+      title: 'The course should not add avoidable barriers',
+      body: 'No paid tools are required. Starter templates are provided for the website, the journal, the notebooks, and the repository documentation, and early checkpoints help students who start with less experience in Python, statistics, web tools, or AI assistants.',
     },
     {
-      title: 'Notice confusion while there’s still time',
-      body: 'Regular low-stakes check-ins and the journal surface where you’re stuck early, so help arrives before the deadline.',
+      title: 'Problems should surface early',
+      body: 'The biweekly journal and stand-ups are designed to show where you are stuck while there is still time to do something about it.',
     },
     {
-      title: 'Grade the trail, not just the artifact',
-      body: 'Your reasoning, your dead ends, and how you used and checked AI are part of the work — that’s what the journal makes visible.',
+      title: 'Your reasoning is part of the work',
+      body: 'The journal records what you tried, where you got stuck, how you used Codex, and how you checked the result. That record is a large part of what I grade.',
     },
   ],
 
@@ -58,17 +65,17 @@ export const courseInfo = {
   navCards: [
     {
       id: 'explainer',
-      kicker: 'Example + guidelines',
+      kicker: 'Example and guidelines',
       title: 'Project Explainer',
-      summary: 'The final write-up: question → data → method → validation → findings → implications. A worked example you can copy.',
+      summary: 'The final write-up of the project. A worked example that walks from the question and data through method, validation, findings, and implications.',
       href: '#/explainer',
       image: { src: coverExplainer, alt: 'Project explainer section' },
     },
     {
       id: 'journal',
-      kicker: 'Example + guidelines',
+      kicker: 'Example and guidelines',
       title: 'Project Journal',
-      summary: 'The biweekly running log, with a date selector and a clear structure for documenting a data science project.',
+      summary: 'The running log of the project, written every two weeks. A worked example showing the six parts every entry covers.',
       href: '#/journal',
       image: { src: coverJournal, alt: 'Project journal section' },
     },
@@ -76,7 +83,7 @@ export const courseInfo = {
       id: 'tutorials',
       kicker: 'Setup guides',
       title: 'Tutorials',
-      summary: 'Step-by-step setup with screenshots: install VS Code, and set up Codex with your IU ChatGPT Edu account.',
+      summary: 'Step-by-step setup guides for VS Code, Python, and the Codex extension with your IU ChatGPT Edu account.',
       href: '#/tutorials',
       image: { src: coverVscode, alt: 'Tutorials section' },
     },

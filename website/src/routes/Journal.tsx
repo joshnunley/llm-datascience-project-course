@@ -5,7 +5,8 @@ import { projectJournal } from '../content/projectJournal';
 import coverJournal from '../assets/placeholders/cover-journal.svg';
 
 export function Journal() {
-  const [selectedId, setSelectedId] = useState(projectJournal.entries[0].id);
+  const firstProjectEntry = projectJournal.entries.find((candidate) => candidate.id !== 'template') ?? projectJournal.entries[0];
+  const [selectedId, setSelectedId] = useState(firstProjectEntry.id);
   const entry = projectJournal.entries.find((candidate) => candidate.id === selectedId) ?? projectJournal.entries[0];
 
   return (

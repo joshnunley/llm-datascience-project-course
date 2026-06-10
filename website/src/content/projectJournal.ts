@@ -1,5 +1,7 @@
 import seasonalRides from '../assets/charts/seasonal-rides.svg';
 import predictedVsActual from '../assets/charts/predicted-vs-actual.svg';
+import predictedVsActualTree from '../assets/charts/predicted-vs-actual-tree.svg';
+import featureImportance from '../assets/charts/feature-importance.svg';
 import type { ProjectJournal } from './types';
 
 // The project journal is the running log of the project. Students add a dated
@@ -9,11 +11,12 @@ import type { ProjectJournal } from './types';
 // stand-up.
 //
 // The first "entry" below is an annotated template (each node explains what to
-// write). The next two are worked examples from the sample bike-share project.
-// Section 03 records Codex use and code-level checks. Section 04 is about why
-// the result itself is right. The worked examples model that boundary, an
-// entry-to-entry continuity (wk6 picks up wk4's blocker), and one case of
-// Codex getting something wrong and a check catching it.
+// write). The dated entries are worked examples from the sample bike-share
+// project. Section 03 records Codex use and code-level checks. Section 04 is
+// about why the result itself is right. The worked examples model that
+// boundary, entry-to-entry continuity (wk6 picks up wk4's blocker, wk8 picks
+// up wk6's plan), and one case of Codex getting something wrong and a check
+// catching it.
 
 export const projectJournal: ProjectJournal = {
   eyebrow: 'Worked example and guidelines',
@@ -22,7 +25,7 @@ export const projectJournal: ProjectJournal = {
     'A dated log of how the project is actually going, written every two weeks. ' +
     'Every entry covers the same six parts, and your latest entry is what you walk the class through at the stand-up. ' +
     'With each entry you also submit three Codex prompts and their responses privately on Canvas. ' +
-    'The example entries below are from my own bike-share project. ' +
+    'The dated entries below are from my own bike-share project, and the first card is the annotated template. ' +
     'Use the buttons below to move between entries.',
   sections: [
     'What I set out to do',
@@ -72,12 +75,12 @@ export const projectJournal: ProjectJournal = {
           label: 'How I used Codex',
           title: 'Record what you asked and what you did with the answer.',
           summary:
-            'Write down what you asked Codex, what you accepted as it was, and what you changed. ' +
+            'Write down what you asked Codex, what you accepted unchanged, and what you changed. ' +
             'Include anything it got wrong or that you did not understand, and how you noticed. ' +
             'Finish with how you confirmed the code itself does what you asked. ' +
-            'A one-line summary of each prompt is enough, and if you barely used Codex these two weeks, say so.',
+            'A one-line summary of each prompt is enough, and if you barely used Codex these two weeks beyond the three prompts you submit on Canvas, say so.',
           caption:
-            'Example. "I asked Codex for a time-based train and test split. Its first version put the boundary day in both sets, which I caught by printing the date ranges of each set."',
+            'Example. "I asked Codex for a 7-day rolling average of daily rides. Its first version silently dropped the first week of data, which I caught by comparing row counts before and after."',
           scale: 'large',
           placement: 'wide',
         },
@@ -225,8 +228,8 @@ export const projectJournal: ProjectJournal = {
           label: 'What I did and what happened',
           title: 'Trained a linear regression and caught a problem.',
           summary:
-            'I trained a linear regression on temperature, humidity, windspeed, season, holiday, and weekday, and measured mean absolute error. ' +
-            'The first error looked too good, a small fraction of the day-to-day swing in ride counts. ' +
+            'I trained a linear regression on temperature, humidity, windspeed, working day, and holiday, and measured mean absolute error. ' +
+            'The first error looked too good: a small fraction of the day-to-day swing in ride counts. ' +
             'When I dug in, I found the run was still using an old notebook cell that split the data randomly. ' +
             'That was the exact question I had raised at the last stand-up, and the answer from that discussion held. ' +
             'A random split tests the model on days surrounded by days it has already seen, which leaks information from the future. ' +
@@ -258,7 +261,7 @@ export const projectJournal: ProjectJournal = {
           caption: 'Actual and predicted daily rides on the held-out later period, after switching to a time-based split.',
           figure: {
             src: predictedVsActual,
-            alt: 'Actual and predicted daily rides for the held-out final months. The predicted line follows the actual line closely, without the suspiciously perfect fit from the random split.',
+            alt: 'Actual and predicted daily rides for the held-out final months, with the linear model’s mean absolute error of 260 rides in the title. The predicted line follows the overall shape of the actual line but overshoots on the hottest days, without the suspiciously perfect fit from the random split.',
           },
           scale: 'large',
           placement: 'wide',
@@ -281,6 +284,97 @@ export const projectJournal: ProjectJournal = {
           title: 'Try a tree model and compare fairly.',
           summary:
             'Next I will fit a gradient-boosted tree, compare it to the linear baseline on the same time split, and look at which features matter most.',
+          scale: 'medium',
+          placement: 'right',
+        },
+      ],
+    },
+    {
+      id: 'wk8',
+      date: '2026-10-20',
+      dateLabel: 'Wk 8 · Oct 20',
+      title: 'The tree model pays off',
+      summary:
+        'I fit the gradient-boosted tree, compared it to the linear baseline on the same time split, and looked at which features carry the signal.',
+      nodes: [
+        {
+          id: 'w8-goal',
+          marker: '01',
+          label: 'What I set out to do',
+          title: 'Fit the tree model and compare it fairly.',
+          summary:
+            'My goal was to fit a gradient-boosted tree on the same features and the same chronological split as the linear baseline, see whether it actually does better, and look at which features matter most. ' +
+            'This was the plan from my last entry.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w8-did',
+          marker: '02',
+          label: 'What I did and what happened',
+          title: 'Trained the tree on the same split and beat the baseline.',
+          summary:
+            'I trained a gradient-boosted tree on the same features, training on the first eighteen months and testing on the last six, exactly like the linear model. ' +
+            'Mean absolute error on the held-out months dropped from 260 rides to 195. ' +
+            'Most of the improvement came from the hottest days, where the linear model kept predicting more rides than actually happened. ' +
+            'The tree picked up that ridership levels off and dips once it gets very hot, which a straight line in temperature cannot do.',
+          caption: 'The tree model on the same held-out period the linear baseline was tested on.',
+          figure: {
+            src: predictedVsActualTree,
+            alt: 'Actual and predicted daily rides for the held-out final months, with the tree model’s mean absolute error of 195 rides in the title. The predicted line tracks the actual line through the summer peaks where the linear model overshot.',
+          },
+          scale: 'large',
+          placement: 'right',
+        },
+        {
+          id: 'w8-codex',
+          marker: '03',
+          label: 'How I used Codex',
+          title: 'Asked for the model, an explanation, and a plot.',
+          summary:
+            'My three Canvas prompts this time: one asked Codex to fit a gradient-boosted tree on my existing split, one asked it to explain in plain terms what gradient boosting does before I trusted a model I had never used, and one asked it to plot feature importance. ' +
+            'I accepted the model code mostly unchanged but rewrote the plot labels. ' +
+            'To check the code itself, I printed the earliest and latest dates in the train and test sets and confirmed they matched the linear model’s run exactly.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w8-checked',
+          marker: '04',
+          label: 'How I checked the result',
+          title: 'Compared three models on the same held-out months.',
+          summary:
+            'On the same split, the seasonal-average baseline misses by 342 rides on an average day, the linear model by 260, and the tree by 195. ' +
+            'That ordering makes sense, since each model can capture more of the structure in the data than the last, and none of them saw the test months during training. ' +
+            'I also checked that the feature importance is plausible: temperature and working-day status dominate, and the strong temperature effect matches what the ride plots have shown since week four.',
+          caption: 'Feature importance from the tree model. Temperature and working-day status carry most of the signal.',
+          figure: {
+            src: featureImportance,
+            alt: 'Horizontal bar chart of feature importance from the tree model. Temperature is by far the largest driver, followed by working day. Humidity and windspeed contribute little, and holiday barely registers.',
+          },
+          scale: 'large',
+          placement: 'wide',
+        },
+        {
+          id: 'w8-stuck',
+          marker: '05',
+          label: 'Where I am stuck',
+          title: 'I am not sure when to stop modeling.',
+          summary:
+            'I could probably push the error lower with tuning or new features, but every experiment costs time I also need for the final explainer. ' +
+            'I am also unsure how literally to read feature importance when features are correlated, since temperature carries most of the seasonal pattern on its own. ' +
+            'I want a second opinion on both at the stand-up.',
+          scale: 'medium',
+          placement: 'left',
+        },
+        {
+          id: 'w8-next',
+          marker: '06',
+          label: 'What I plan to do next',
+          title: 'Lock in the model and start the explainer.',
+          summary:
+            'Next I will freeze the tree model as the final result and start writing the explainer from the question through the findings. ' +
+            'If time allows, I will look at the holiday errors, where I have too few days to trust the pattern.',
           scale: 'medium',
           placement: 'right',
         },

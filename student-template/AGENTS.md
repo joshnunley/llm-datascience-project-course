@@ -9,10 +9,12 @@ Data Science Project Studio**. It was started from the course's student template
 It has two pages that are the course's main graded artifacts:
 
 - **Project Explainer** (`src/content/explainer.ts`) — the final, honest write-up
-  of the student's data science project (question → data → method → validation →
-  findings → limitations → implications).
+  of the student's data science project (question → data → why it matters →
+  method → validation → findings → limitations → implications).
 - **Project Journal** (`src/content/journal.ts`) — a dated, biweekly log of how
-  the project actually went.
+  the project is actually going. Every entry covers the same six sections:
+  what I set out to do → what I did and what happened → how I used Codex →
+  how I checked the result → where I am stuck → what I plan to do next.
 
 ## The spirit of the course (help accordingly)
 The course grades the **trail of reasoning, not just the polished result**
@@ -21,8 +23,8 @@ and checks* — not an autopilot. So when you help:
 
 - **Keep the student responsible for the reasoning.** Explain what you changed
   and *why*, and suggest how the student can verify it themselves.
-- **Help the student document their AI use** in the journal's "How I used AI"
-  part: what they asked, what they accepted, what they changed, and how they
+- **Help the student document their AI use** in the journal's "How I used Codex"
+  section: what they asked, what they accepted, what they changed, and how they
   checked it.
 - **Don't invent results.** In the explainer, only claim what the analysis
   actually showed; state limitations honestly.
@@ -43,7 +45,7 @@ and checks* — not an autopilot. So when you help:
 - Student name / project title / intro → `src/content/siteInfo.ts`
 - Fill in an explainer section → the matching node in `src/content/explainer.ts`
 - Add a journal entry → add a `JournalEntry` to `entries` in
-  `src/content/journal.ts` (cover all 7 parts listed in its `sections`)
+  `src/content/journal.ts` (cover all six sections listed in its `sections`)
 - Add an image → put the file in `src/assets/`, `import` it, and set real `alt`
   text on its figure.
 

@@ -1,6 +1,6 @@
 import seasonalRides from '../assets/charts/seasonal-rides.svg';
 import ridesDistribution from '../assets/charts/rides-distribution.svg';
-import predictedVsActual from '../assets/charts/predicted-vs-actual.svg';
+import predictedVsActualTree from '../assets/charts/predicted-vs-actual-tree.svg';
 import featureImportance from '../assets/charts/feature-importance.svg';
 import type { Exhibit } from './types';
 
@@ -53,7 +53,7 @@ export const exampleExplainer: Exhibit = {
         'Include the caveats. Missing values, collection quirks, and anything that could mislead a reader belong here. ' +
         'Being upfront about the data is what makes the rest of the page trustworthy.',
       caption:
-        'Example. 731 daily records covering two years from a public bike-share dataset. Features include temperature, humidity, windspeed, season, holiday, and weekday. The target is total daily rides.',
+        'Example. 731 daily records covering two years from a public bike-share dataset on Kaggle. Features include temperature, humidity, windspeed, working day, and holiday. The target is total daily rides.',
       figure: {
         src: ridesDistribution,
         alt: 'Histogram of daily ride counts across the two years. The distribution is roughly bell shaped and centered a little above two thousand rides per day.',
@@ -99,10 +99,10 @@ export const exampleExplainer: Exhibit = {
         'Say how you checked the model, how you guarded against leakage and overfitting, and why your metric is the right one for the question. ' +
         'For time-ordered data, that includes splitting by time rather than at random.',
       caption:
-        'Example. The model trains on the first eighteen months and is tested on a later period it never saw. I report mean absolute error in rides and compare against a baseline that predicts the seasonal average.',
+        'Example. Every model trains on the first eighteen months and is tested on a later period it never saw. I report mean absolute error in rides and compare the tree against the linear model and a baseline that predicts the seasonal average, all on the same split.',
       figure: {
-        src: predictedVsActual,
-        alt: 'Line chart comparing actual and predicted daily rides over the held-out final months. The predicted line tracks the actual line closely, and the mean absolute error is noted in the title.',
+        src: predictedVsActualTree,
+        alt: 'Line chart comparing actual and predicted daily rides from the gradient-boosted tree over the held-out final months. The predicted line tracks the actual line closely, and the mean absolute error of 195 rides is noted in the title.',
       },
       scale: 'large',
       placement: 'wide',
@@ -117,10 +117,10 @@ export const exampleExplainer: Exhibit = {
         'Lead with the answer to your question, support it with your strongest figure, and quantify it. ' +
         'It is better to report a modest finding you actually checked than a bigger claim you are not sure of.',
       caption:
-        'Example. The tree model predicts daily rides within about twelve percent on the held-out period, and temperature plus working-day status carry most of the signal.',
+        'Example. The tree model is off by 195 rides on an average held-out day, roughly nine percent of a typical day’s rides, beating both the linear model and the seasonal baseline. Temperature plus working-day status carry most of the signal.',
       figure: {
         src: featureImportance,
-        alt: 'Horizontal bar chart of feature importance. Temperature is the largest driver of predicted rides, followed by working day, then humidity, windspeed, and holiday.',
+        alt: 'Horizontal bar chart of feature importance. Temperature is the largest driver of predicted rides, followed by working day. Humidity and windspeed contribute little, and holiday barely registers.',
       },
       scale: 'medium',
       placement: 'left',

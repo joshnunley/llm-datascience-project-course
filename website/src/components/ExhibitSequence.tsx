@@ -64,7 +64,18 @@ export function ExhibitSequence({
         if (!element) return null;
         const image = element.querySelector('img');
         if (node.figure && image instanceof HTMLImageElement && image.naturalWidth === 0) {
-          return null;
+          // Still loading: wait for the load/error listener to re-measure.
+          if (!image.complete) return null;
+          // Failed to load: measure with a 4:3 fallback box so the layout still solves.
+          const rect = element.getBoundingClientRect();
+          const imageRect = image.getBoundingClientRect();
+          const fallbackImageHeight = ((imageRect.width || rect.width) * 3) / 4;
+          return {
+            id: node.id,
+            width: Math.round(rect.width),
+            height: Math.round(rect.height - imageRect.height + fallbackImageHeight),
+            scale: node.scale,
+          };
         }
         const rect = element.getBoundingClientRect();
         return {

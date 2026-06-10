@@ -8,14 +8,14 @@
 
 export type Figure = {
   src: string;
-  alt: string; // required: alt text is a graded accessibility value in this course
+  alt: string; // required for every figure
 };
 
 /** One node in a connected-node sequence: one beat of a story / one step. */
 export type StoryNode = {
   id: string; // url-safe slug, also used as the in-page anchor
   marker: string; // ordinal badge, e.g. '01' or 'Step 1'
-  label: string; // short category tag, e.g. 'Question' or 'How I used AI'
+  label: string; // short category tag, e.g. 'Question' or 'How I used Codex'
   title: string; // one-line headline
   summary: string; // the body paragraph
   caption?: string; // small note under the copy (we use it for "Example: ...")
@@ -53,7 +53,7 @@ export type ProjectJournal = {
   title: string;
   summary: string;
   sections: string[]; // the fixed parts every entry should cover
-  entries: JournalEntry[]; // ordered newest-first
+  entries: JournalEntry[]; // template entry first, then dated entries oldest-first
 };
 
 /** A tutorial is just an Exhibit with an index-card cover + kicker. */

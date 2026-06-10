@@ -13,7 +13,7 @@ an ordered list of "connected nodes" (a title + body + optional figure).
 
 ```bash
 # downloads just this template into a new folder, with no git history:
-npx degit <instructor-username>/llm-datascience-project-course/student-template my-project
+npx degit joshnunley/llm-datascience-project-course/student-template my-project
 cd my-project
 ```
 
@@ -40,9 +40,24 @@ title"* or *"Add a journal entry dated 2026-09-15 from these notes."*
 
 ## Publish to GitHub Pages
 
-1. Create a new repo on GitHub and push this project to it.
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push to `main` — the included workflow builds and publishes automatically.
+Do steps 1–2 **before** your first push, or the first deploy will fail.
+
+1. Create a new, empty repo on GitHub (no README — this folder already has one).
+2. In that repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push this folder to `main` — the included workflow builds and publishes
+   automatically. Since degit gives you a folder with no git history:
+
+```bash
+git init                                        # make this folder a git repo
+git add .                                       # stage every file
+git commit -m "Start from course template"      # first commit
+git branch -M main                              # name the branch main
+git remote add origin <your-repo-url>           # the URL from step 1
+git push -u origin main                         # upload; triggers the deploy
+```
+
+If the first workflow run fails (e.g. Pages wasn't enabled yet), fix the
+setting and re-run it from the repo's **Actions** tab.
 
 The site uses `base: './'` + HashRouter, so it works at any
 `https://<you>.github.io/<repo>/` address with no extra configuration.

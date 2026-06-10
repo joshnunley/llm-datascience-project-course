@@ -88,7 +88,7 @@ export const projectExplainer: Exhibit = {
     {
       id: 'implications',
       marker: '08',
-      label: 'So what',
+      label: 'Implications',
       title: 'End with the practical implication.',
       summary: 'Replace this: given what you found (and its limits), what could someone do with it, and what is the most useful next question?',
       scale: 'large',

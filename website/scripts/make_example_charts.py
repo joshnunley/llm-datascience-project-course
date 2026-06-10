@@ -10,8 +10,19 @@ Outputs SVGs to src/assets/charts/.
 The data here is SYNTHETIC and generated deterministically (fixed seed) — it
 stands in for a real public bike-share dataset so the example explainer and
 journal have honest-looking figures. The relationships are built so that
-temperature and working-day status carry most of the signal, which matches the
-worked-example narrative in the content files.
+temperature and working-day status carry most of the signal, and the
+temperature response is deliberately nonlinear (rides peak in comfortable
+weather and drop off on cold and very hot days) so the gradient-boosted tree
+genuinely beats the linear baseline, which matches the worked-example
+narrative in the content files.
+
+Two models are fit on the same chronological split:
+  * a linear regression baseline (plain numpy least squares), and
+  * a gradient-boosted tree (scikit-learn if installed, otherwise a small
+    deterministic numpy implementation).
+The committed SVGs in the repo were generated with the numpy fallback; the
+journal and explainer copy quotes those MAE numbers, so if you regenerate the
+charts with scikit-learn installed, re-check the numbers in the content files.
 """
 import os
 from datetime import date, timedelta
@@ -49,25 +60,32 @@ n = 731
 start = date(2024, 1, 1)
 days = np.array([start + timedelta(days=i) for i in range(n)])
 doy = np.array([d.timetuple().tm_yday for d in days])
+month = np.array([d.month for d in days])
 weekday = np.array([d.weekday() for d in days])      # 0=Mon .. 6=Sun
 working = (weekday < 5).astype(float)                 # weekdays are working days
 
 holiday = np.zeros(n)
 holiday[rng.choice(n, size=10, replace=False)] = 1.0
 
-temp = 15 + 12 * np.sin(2 * np.pi * (doy - 110) / 365) + rng.normal(0, 2.5, n)
+season = np.sin(2 * np.pi * (doy - 110) / 365)
+temp = 15 + 12 * season + rng.normal(0, 2.5, n)
 humidity = 60 + 15 * np.sin(2 * np.pi * (doy - 30) / 365) + rng.normal(0, 8, n)
 windspeed = np.clip(12 + rng.normal(0, 4, n), 0, None)
 
+# Nonlinear comfort response: ridership peaks near 24°C and falls away on
+# cold days and on the hottest days. A straight line in temperature cannot
+# capture this, which is the gap the tree model closes.
+comfort = -3.2 * (temp - 24.0) ** 2
+
 rides = (
-    1500
-    + 70 * temp           # temperature: dominant driver
-    + 600 * working       # working day: strong driver
-    - 6 * humidity        # humidity: small negative
-    - 15 * windspeed      # wind: small negative
-    - 200 * holiday       # holidays: a little quieter
-    + 250 * np.sin(2 * np.pi * (doy - 110) / 365)
-    + rng.normal(0, 250, n)
+    2750
+    + comfort             # temperature: dominant, nonlinear driver
+    + 620 * working       # working day: strong driver
+    - 7 * humidity        # humidity: small negative
+    - 14 * windspeed      # wind: small negative
+    - 300 * holiday       # holidays: a little quieter
+    + 180 * season
+    + rng.normal(0, 210, n)
 )
 rides = np.clip(rides, 100, None).round().astype(int)
 
@@ -77,20 +95,95 @@ features = np.column_stack([temp, humidity, windspeed, working, holiday])
 feat_names = ["Temperature", "Humidity", "Windspeed", "Working day", "Holiday"]
 Xtr, Xte, ytr, yte = features[:split], features[split:], rides[:split], rides[split:]
 
+# ---- linear regression baseline (numpy least squares, no sklearn needed) ----
+A_tr = np.column_stack([np.ones(len(Xtr)), Xtr])
+coef, *_ = np.linalg.lstsq(A_tr, ytr, rcond=None)
+pred_linear = np.column_stack([np.ones(len(Xte)), Xte]) @ coef
+
+
+# ---- gradient-boosted tree: sklearn if available, numpy fallback if not ----
+def _fit_tree(X, y, depth, min_leaf, gains):
+    """Small exact regression tree on quantile thresholds. Deterministic.
+    Accumulates squared-error reduction per feature into `gains`."""
+    node_mean = float(y.mean())
+    if depth == 0 or len(y) < 2 * min_leaf:
+        return lambda Z: np.full(len(Z), node_mean)
+    base = float(((y - node_mean) ** 2).sum())
+    best = None
+    for j in range(X.shape[1]):
+        values = np.unique(X[:, j])
+        if len(values) < 2:
+            continue
+        if len(values) <= 12:
+            thresholds = (values[:-1] + values[1:]) / 2
+        else:
+            thresholds = np.unique(np.quantile(X[:, j], np.linspace(0.05, 0.95, 19)))
+        for t in thresholds:
+            left = X[:, j] <= t
+            n_left = int(left.sum())
+            if n_left < min_leaf or len(y) - n_left < min_leaf:
+                continue
+            yl, yr = y[left], y[~left]
+            sse = float(((yl - yl.mean()) ** 2).sum() + ((yr - yr.mean()) ** 2).sum())
+            if best is None or sse < best[0]:
+                best = (sse, j, t, left)
+    if best is None or best[0] >= base:
+        return lambda Z: np.full(len(Z), node_mean)
+    sse, j, t, left = best
+    gains[j] += base - sse
+    predict_left = _fit_tree(X[left], y[left], depth - 1, min_leaf, gains)
+    predict_right = _fit_tree(X[~left], y[~left], depth - 1, min_leaf, gains)
+
+    def predict(Z):
+        mask = Z[:, j] <= t
+        out = np.empty(len(Z))
+        if mask.any():
+            out[mask] = predict_left(Z[mask])
+        if (~mask).any():
+            out[~mask] = predict_right(Z[~mask])
+        return out
+
+    return predict
+
+
+def _fit_gbm(X, y, n_rounds=200, learning_rate=0.1, depth=3, min_leaf=8):
+    """Deterministic numpy gradient boosting for squared error."""
+    gains = np.zeros(X.shape[1])
+    f0 = float(y.mean())
+    trees = []
+    current = np.full(len(y), f0)
+    for _ in range(n_rounds):
+        tree = _fit_tree(X, y - current, depth, min_leaf, gains)
+        current = current + learning_rate * tree(X)
+        trees.append(tree)
+
+    def predict(Z):
+        out = np.full(len(Z), f0)
+        for tree in trees:
+            out += learning_rate * tree(Z)
+        return out
+
+    return predict, gains / gains.sum()
+
+
 try:
     from sklearn.ensemble import GradientBoostingRegressor
     model = GradientBoostingRegressor(random_state=7)
     model.fit(Xtr, ytr)
-    pred = model.predict(Xte)
+    pred_tree = model.predict(Xte)
     importances = np.asarray(model.feature_importances_, dtype=float)
-except Exception:  # no sklearn: standardized linear regression, |coef| as importance
-    mu, sd = Xtr.mean(0), Xtr.std(0)
-    sd[sd == 0] = 1.0
-    A = np.column_stack([np.ones(len(Xtr)), (Xtr - mu) / sd])
-    coef, *_ = np.linalg.lstsq(A, ytr, rcond=None)
-    pred = np.column_stack([np.ones(len(Xte)), (Xte - mu) / sd]) @ coef
-    importances = np.abs(coef[1:])
-importances = importances / importances.sum()
+    importances = importances / importances.sum()
+except Exception:  # no sklearn: small deterministic numpy gradient boosting
+    predict_tree, importances = _fit_gbm(Xtr, ytr.astype(float))
+    pred_tree = predict_tree(Xte)
+
+# ---- sanity numbers (also quoted in the journal/explainer copy) ----
+mae_linear = float(np.mean(np.abs(pred_linear - yte)))
+mae_tree = float(np.mean(np.abs(pred_tree - yte)))
+monthly_mean = {m: float(ytr[month[:split] == m].mean()) for m in np.unique(month[:split])}
+pred_seasonal = np.array([monthly_mean[m] for m in month[split:]])
+mae_seasonal = float(np.mean(np.abs(pred_seasonal - yte)))
+mean_rides = float(rides.mean())
 
 
 def save(fig, name):
@@ -98,7 +191,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-# 1) seasonal rides over two years (journal wk2 + explainer hero)
+# 1) seasonal rides over two years (journal wk4 + explainer hero)
 fig, ax = plt.subplots(figsize=(7.2, 3.4))
 ax.plot(days, rides, color=ACCENT, lw=0.8, alpha=0.5)
 roll = np.convolve(rides, np.ones(14) / 14, mode="same")
@@ -119,20 +212,30 @@ ax.set_ylabel("Number of days")
 ax.grid(True, axis="y", color=GRID, lw=0.6)
 save(fig, "rides-distribution.svg")
 
-# 3) predicted vs actual on the held-out period (journal wk4 + explainer validation)
+# 3) linear baseline, predicted vs actual on the held-out period (journal wk6)
 test_days = days[split:]
-mae = float(np.mean(np.abs(pred - yte)))
 fig, ax = plt.subplots(figsize=(7.2, 3.4))
 ax.plot(test_days, yte, color=INK, lw=1.8, label="Actual")
-ax.plot(test_days, pred, color=ACCENT2, lw=1.8, ls="--", label="Predicted")
-ax.set_title(f"Predicted vs. actual on the held-out period (MAE ≈ {mae:,.0f} rides)")
+ax.plot(test_days, pred_linear, color=ACCENT2, lw=1.8, ls="--", label="Predicted")
+ax.set_title(f"Linear model on the held-out period (MAE ≈ {mae_linear:,.0f} rides)")
 ax.set_ylabel("Rides per day")
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
 ax.grid(True, color=GRID, lw=0.6)
 ax.legend(frameon=False, loc="upper left")
 save(fig, "predicted-vs-actual.svg")
 
-# 4) feature importance (explainer findings)
+# 4) gradient-boosted tree, same split (journal wk8 + explainer validation)
+fig, ax = plt.subplots(figsize=(7.2, 3.4))
+ax.plot(test_days, yte, color=INK, lw=1.8, label="Actual")
+ax.plot(test_days, pred_tree, color=ACCENT2, lw=1.8, ls="--", label="Predicted")
+ax.set_title(f"Gradient-boosted tree on the held-out period (MAE ≈ {mae_tree:,.0f} rides)")
+ax.set_ylabel("Rides per day")
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+ax.grid(True, color=GRID, lw=0.6)
+ax.legend(frameon=False, loc="upper left")
+save(fig, "predicted-vs-actual-tree.svg")
+
+# 5) feature importance from the tree (explainer findings + journal wk8)
 order = np.argsort(importances)
 fig, ax = plt.subplots(figsize=(5.6, 3.4))
 ax.barh(np.array(feat_names)[order], importances[order], color=ACCENT)
@@ -142,3 +245,8 @@ ax.grid(True, axis="x", color=GRID, lw=0.6)
 save(fig, "feature-importance.svg")
 
 print("wrote:", sorted(os.listdir(OUT)))
+print(f"mean daily rides:      {mean_rides:,.0f}")
+print(f"seasonal-baseline MAE: {mae_seasonal:,.0f}")
+print(f"linear MAE:            {mae_linear:,.0f}")
+print(f"tree MAE:              {mae_tree:,.0f}")
+print("importances:", {name: round(float(v), 3) for name, v in zip(feat_names, importances)})

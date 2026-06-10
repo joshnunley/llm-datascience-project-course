@@ -23,9 +23,9 @@ export const courseInfo = {
   intro: [
     'Each student or team in this course carries one data science project across the whole semester. ' +
       'You choose a Kaggle problem, explore and model the data in Python, and explain what you found. ' +
-      'You use Codex, an AI coding assistant, throughout the course via IU’s ChatGPT Edu access, at no cost to you. ' +
+      'You use Codex, an AI coding assistant, throughout the course via IU’s ChatGPT Edu access. ' +
       'The goal of the course is for you to learn to use Codex reliably.',
-    'You document the project on a small website of your own, built from this template. ' +
+    'You document the project on a small website of your own, built from a starter template with the same journal and explainer pages you see here. ' +
       'The site has two main pages, a biweekly project journal and a final project explainer. ' +
       'The website is the main thing I grade because it shows your reasoning over time. ' +
       'You can publish it as a portfolio piece, or submit a private version if you prefer. ' +
@@ -34,22 +34,22 @@ export const courseInfo = {
 
   calloutTitle: 'The assignments',
   callout:
-    'The first assignment is to use Codex to set up, personalize, and deploy your own copy of this site. ' +
-    'After that, every other week is a project week. A journal entry is due, one class meeting is a dedicated work session, ' +
+    'The first assignment is to use Codex to set up, personalize, and deploy your own project site from the starter template. ' +
+    'After that, every other week is a project week. In each project week, a journal entry is due; one class meeting is a dedicated work session ' +
     'and the other is the stand-up, where you walk the class through your latest entry. ' +
     'With each entry you also submit three Codex prompts and their responses privately on Canvas, each one showing a different kind of help ' +
-    '(understanding the data, understanding a method, validating your approach, debugging, or explaining your work). ' +
+    '(understanding the problem or the data, understanding a method or your approach, validating your approach, debugging, or explaining your work). ' +
     'At the end of the course you complete a final explainer page and present it to the class.',
 
   principlesTitle: 'How the course works',
   principles: [
     {
       title: 'Every assignment points at a concrete skill',
-      body: 'Each assignment asks you to do something specific, like frame a question, validate a model, or explain a result, and the grading looks at how you did it.',
+      body: 'Each assignment asks you to do something specific, like frame a question, validate a model, or explain a result, and the grading looks at how you did it, not at your Kaggle leaderboard rank.',
     },
     {
       title: 'The course should not add avoidable barriers',
-      body: 'No paid tools are required. Starter templates are provided for the website, the journal, the notebooks, and the repository documentation, and early checkpoints help students who start with less experience in Python, statistics, web tools, or AI assistants.',
+      body: 'No paid tools are required. Starter templates are provided for the website and the journal, and early checkpoints help if you start with less experience in Python, statistics, web tools, or AI assistants.',
     },
     {
       title: 'Problems should surface early',
@@ -61,7 +61,7 @@ export const courseInfo = {
     },
   ],
 
-  navTitle: 'Explore the template',
+  navTitle: 'Explore the site',
   navCards: [
     {
       id: 'explainer',

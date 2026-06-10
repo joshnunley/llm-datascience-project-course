@@ -64,7 +64,18 @@ export function ExhibitSequence({
         if (!element) return null;
         const image = element.querySelector('img');
         if (node.figure && image instanceof HTMLImageElement && image.naturalWidth === 0) {
-          return null;
+          // Still loading: wait for the load/error listener to re-measure.
+          if (!image.complete) return null;
+          // Failed to load: measure with a 4:3 fallback box so the layout still solves.
+          const rect = element.getBoundingClientRect();
+          const imageRect = image.getBoundingClientRect();
+          const fallbackImageHeight = ((imageRect.width || rect.width) * 3) / 4;
+          return {
+            id: node.id,
+            width: Math.round(rect.width),
+            height: Math.round(rect.height - imageRect.height + fallbackImageHeight),
+            scale: node.scale,
+          };
         }
         const rect = element.getBoundingClientRect();
         return {
@@ -160,9 +171,10 @@ export function ExhibitSequence({
     const ratio = (event.clientY - rect.top) / Math.max(1, rect.height);
     const storyTop = sequenceRef.current.getBoundingClientRect().top + window.scrollY;
     const target = storyTop + solvedLayout.height * ratio - window.innerHeight * 0.42;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: Math.max(0, target),
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   };
 
@@ -248,7 +260,8 @@ export function ExhibitSequence({
         <button
           className="exhibit-scroll-map"
           type="button"
-          aria-label="Jump within Neural Fields story"
+          tabIndex={-1}
+          aria-hidden="true"
           onPointerDown={jumpToScrollMapPosition}
         >
           <svg

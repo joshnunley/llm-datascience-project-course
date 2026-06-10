@@ -1,5 +1,7 @@
 # AI-Assisted Data Science Project Studio — course materials
 
+Live demo: https://joshnunley.github.io/llm-datascience-project-course/
+
 Materials for the proposed course **AI-Assisted Data Science Project Studio**.
 
 ## Layout

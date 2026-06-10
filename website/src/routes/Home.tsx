@@ -28,7 +28,7 @@ export function Home() {
         <section className="project-section" aria-label={courseInfo.navTitle}>
           <div className="project-section-heading">
             <h2>{courseInfo.navTitle}</h2>
-            <p>Each section below is part of the starter template. Your own site will have the same pages, filled in with your project.</p>
+            <p>The journal and explainer below are the two pages your own site starts with, filled in with your project. The tutorials get you set up.</p>
           </div>
           <div className="projects-list">
             {courseInfo.navCards.map((card) => (
@@ -61,8 +61,8 @@ export function Home() {
 
       <footer className="site-footer">
         <p>
-          Demo site for a proposed course. It is also the starter template students would use for their own project site,
-          with the journal and explainer as its two main pages, plus setup tutorials.
+          Demo site for a proposed course. Students start their own project site from a separate starter template
+          with the journal and explainer as its two pages.
         </p>
       </footer>
     </main>

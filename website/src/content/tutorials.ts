@@ -1,6 +1,7 @@
 import screenshot from '../assets/placeholders/screenshot.svg';
 import coverVscode from '../assets/placeholders/cover-vscode.svg';
 import coverCodex from '../assets/placeholders/cover-codex.svg';
+import heroSetup from '../assets/tutorials/install-vscode/hero-setup.svg';
 import type { Tutorial } from './types';
 
 // Step-by-step setup tutorials, built from the same connected-node structure as
@@ -8,8 +9,10 @@ import type { Tutorial } from './types';
 // a coding environment before, so every step is small, concrete, and assumes no
 // prior tooling knowledge.
 //
-// IMAGES: every step uses a placeholder screenshot (screenshot.svg). Each step's
-// alt text doubles as a "capture this" spec. Replace the placeholder with a real
+// IMAGES: every step uses a placeholder screenshot (screenshot.svg), and the
+// install-vscode hero uses a drawn illustration of the finished setup
+// (assets/tutorials/install-vscode/hero-setup.svg). Each step's alt text
+// doubles as a "capture this" spec. Replace the placeholder with a real
 // screenshot of exactly what the alt describes (store them under
 // src/assets/tutorials/<id>/ and import them here), and keep the alt accurate.
 // Screenshots to capture, in order:
@@ -28,12 +31,12 @@ const installVscode: Tutorial = {
   title: 'Install VS Code and run your first Python file',
   summary:
     'VS Code is the free code editor we use all semester, and Python is the language. This guide takes you from nothing ' +
-    'installed to a Python file you wrote and ran yourself. No prior setup experience is assumed. Go slowly, and use the ' +
-    'screenshot on each step to check you are in the right place.',
+    'installed to a Python file you wrote and ran yourself. No prior setup experience is assumed. Go slowly, and check ' +
+    'that what is on your screen matches what each step describes.',
   cover: { src: coverVscode, alt: 'Install VS Code tutorial cover.' },
   heroFigure: {
-    src: screenshot,
-    alt: 'Placeholder for the finished setup. VS Code is open with a short Python file on the left and its printed output in the integrated terminal below.',
+    src: heroSetup,
+    alt: 'Illustration of the finished setup. VS Code is open with hello.py in the editor and the word hello printed in the integrated terminal below it.',
   },
   actions: [
     { label: 'VS Code download (code.visualstudio.com)', href: 'https://code.visualstudio.com/', ariaLabel: 'Visual Studio Code official download page' },
@@ -104,7 +107,7 @@ const installVscode: Tutorial = {
       title: 'Add the Python extension to VS Code.',
       summary:
         'Back in VS Code, click the Extensions icon, type "Python" in the search box, and install the extension published by ' +
-        'Microsoft. It has tens of millions of installs and a verified publisher check. This gives you syntax highlighting, the ' +
+        'Microsoft. It has tens of millions of installs and a verified-publisher badge. This gives you syntax highlighting, the ' +
         'Run button, and debugging for Python files.',
       figure: { src: screenshot, alt: 'Placeholder for the Extensions panel with the Microsoft Python extension selected and the Install button visible.' },
       scale: 'medium',
@@ -146,9 +149,8 @@ const setupCodex: Tutorial = {
   title: 'Set up the Codex extension in VS Code (IU ChatGPT Edu)',
   summary:
     'Codex is OpenAI’s AI coding assistant, and it runs as an extension inside VS Code. In this course you use it through ' +
-    'Indiana University’s ChatGPT Edu access. IU provides that access at no cost to you, and your data is not used to train ' +
-    'models. This guide installs the extension, signs you in with your IU account, and shows how to make your use of it easy ' +
-    'to document.',
+    'Indiana University’s ChatGPT Edu access. This guide installs the extension, signs you in with your IU account, and ' +
+    'shows how to make your use of it easy to document.',
   cover: { src: coverCodex, alt: 'Set up the Codex VS Code extension tutorial cover.' },
   heroFigure: {
     src: screenshot,
@@ -180,8 +182,7 @@ const setupCodex: Tutorial = {
       summary:
         'Before touching VS Code, make sure your IU ChatGPT account works. Go to chatgpt.com and sign in with your IU single ' +
         'sign-on. Use your IU email, choose "Log in," and pick the SSO or organization option rather than a personal Google ' +
-        'login. IU provides ChatGPT Edu to students, your data is not used to train models, and Codex is included with the Edu ' +
-        'plan. Start at uits.iu.edu/ai if you need the exact activation link.',
+        'login. If the sign-in works and a chat opens, your access is active and you are ready for the next step.',
       caption: 'If your account does not show Edu access yet, check uits.iu.edu/ai or ask the instructor. IU access details can change.',
       figure: { src: screenshot, alt: 'Placeholder for signing in to chatgpt.com with an Indiana University single sign-on account.' },
       scale: 'large',
@@ -207,9 +208,9 @@ const setupCodex: Tutorial = {
       title: 'Sign in with ChatGPT, using your IU account.',
       summary:
         'When the extension opens, it offers a choice between "Sign in with ChatGPT" and "Use API Key." Choose "Sign in with ' +
-        'ChatGPT." That path uses your IU Edu access, so there is nothing to pay for or paste in. A browser window opens. Sign ' +
+        'ChatGPT." That path uses your IU Edu access, so there is no API key to paste in. A browser window opens. Sign ' +
         'in with the same IU single sign-on from Step 2, then return to VS Code. Do not choose "Use API Key," which is a ' +
-        'separate paid path.',
+        'separate setup path this course does not use.',
       figure: { src: screenshot, alt: 'Placeholder for the Codex extension welcome view with the "Sign in with ChatGPT" button highlighted.' },
       scale: 'large',
       placement: 'right',

@@ -8,7 +8,7 @@
 
 export type Figure = {
   src: string;
-  alt: string; // required: alt text is a graded accessibility value in this course
+  alt: string; // required for every figure
 };
 
 /** One node in a connected-node sequence: one beat of a story / one step. */
@@ -53,7 +53,7 @@ export type ProjectJournal = {
   title: string;
   summary: string;
   sections: string[]; // the fixed parts every entry should cover
-  entries: JournalEntry[]; // ordered newest-first
+  entries: JournalEntry[]; // annotated template first, then dated entries oldest-first
 };
 
 /** A tutorial is just an Exhibit with an index-card cover + kicker. */
